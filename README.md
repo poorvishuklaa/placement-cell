@@ -231,14 +231,15 @@ The app deploys as **one web service** (Express serves the React build) plus a *
    `mongodb+srv://<user>:<password>@cluster0.xxxxx.mongodb.net/placement-cell`
 
 ### Step 2: Render (uses the included [`render.yaml`](render.yaml))
-1. Push this repo to GitHub.
-2. On [render.com](https://render.com), choose **New → Blueprint** and pick this repository.
-3. Fill in the variables Render asks for:
-   - `MONGODB_URI`: the Atlas connection string
-   - `ADMIN_EMAIL` / `ADMIN_PASSWORD`: the first admin account, created automatically on startup
-   - `JWT_SECRET` is generated for you
-4. Deploy. Render runs the build, then checks `/api/health`.
-5. Optional: load demo data from the Render **Shell** with `npm run seed --prefix server`.
+1. Sign in at [render.com](https://render.com) with GitHub (no card needed for the free plan).
+2. Choose **New → Blueprint**, give Render access to this repository, and select it.
+3. Paste the Atlas connection string into `MONGODB_URI`. `JWT_SECRET` is generated for you.
+4. Click **Deploy Blueprint**. The first build takes a few minutes; Render then checks `/api/health`.
+5. Because `SEED_DEMO_DATA=true`, the demo data and [demo accounts](#demo-accounts) are loaded automatically on the first start (only when the database is empty).
+
+> **For real use:** set `SEED_DEMO_DATA=false`, add `ADMIN_EMAIL` and `ADMIN_PASSWORD` in the Render dashboard, and point `MONGODB_URI` at an empty database. The first admin is then created from those values.
+>
+> **Free plan note:** the service sleeps after 15 minutes without traffic and takes about a minute to wake up on the next visit.
 
 ### Other options
 - **Any Docker host** (Railway, Fly.io, a VPS): build the included `Dockerfile`, then set `MONGODB_URI`, `JWT_SECRET`, `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
@@ -252,6 +253,7 @@ The app deploys as **one web service** (Express serves the React build) plus a *
 | `JWT_SECRET` | ✅ | Long random string used to sign tokens |
 | `NODE_ENV` | ✅ | `production` |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | First run | Creates the first admin if none exists |
+| `SEED_DEMO_DATA` | | `true` loads demo data on first start if the database is empty |
 | `JWT_EXPIRES_IN` | | Token lifetime (default `7d`) |
 | `CLIENT_URL` | | Only for split hosting (enables CORS) |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | | Real email delivery (otherwise emails are logged) |

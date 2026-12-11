@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import rateLimit from 'express-rate-limit';
+import { rateLimit } from 'express-rate-limit';
 import { User } from '../models/index.js';
 import { env } from '../config/env.js';
 import { validate } from '../middleware/validate.js';

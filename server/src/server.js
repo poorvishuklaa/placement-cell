@@ -1,11 +1,12 @@
 import { env } from './config/env.js';
 import { connectDB, disconnectDB } from './config/db.js';
 import { createApp } from './app.js';
-import { ensureAdmin } from './bootstrap.js';
+import { ensureAdmin, seedIfEmpty } from './bootstrap.js';
 
 try {
   await connectDB(env.mongoUri);
   console.log('MongoDB connected');
+  await seedIfEmpty();
   await ensureAdmin();
 } catch (err) {
   console.error('Failed to start:', err.message);

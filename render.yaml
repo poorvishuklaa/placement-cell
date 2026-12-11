@@ -1,13 +1,15 @@
-# Render Blueprint: one web service that serves both the API and the React build.
+# Render Blueprint: one free web service that serves both the API and the React build.
 # Database: a free MongoDB Atlas cluster (paste its connection string as MONGODB_URI).
 services:
   - type: web
     name: smart-placement-cell
     runtime: node
     plan: free
+    branch: main
     buildCommand: npm ci --prefix client && npm run build --prefix client && npm ci --omit=dev --prefix server
     startCommand: npm start --prefix server
     healthCheckPath: /api/health
+    autoDeploy: true
     envVars:
       - key: NODE_VERSION
         value: "22"
@@ -19,7 +21,7 @@ services:
         generateValue: true
       - key: JWT_EXPIRES_IN
         value: 7d
-      - key: ADMIN_EMAIL
-        sync: false
-      - key: ADMIN_PASSWORD
-        sync: false
+      # Loads the demo data once, only if the database is empty (free plan has no shell).
+      # For real use: set to "false" and add ADMIN_EMAIL / ADMIN_PASSWORD in the dashboard.
+      - key: SEED_DEMO_DATA
+        value: "true"
