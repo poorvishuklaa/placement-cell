@@ -21,6 +21,12 @@ const userSchema = new Schema(
   { timestamps: true, discriminatorKey: 'role' },
 );
 
+// Indexes for the whole `users` collection. Mongoose does not build indexes
+// declared on discriminator schemas, so student indexes live here.
+// Sparse: only students have a register number, so other users are skipped.
+userSchema.index({ registerNumber: 1 }, { unique: true, sparse: true });
+userSchema.index({ role: 1, batch: -1, branch: 1 });
+
 userSchema.pre('save', async function hashPassword() {
   if (!this.isModified('password')) return;
   this.password = await bcrypt.hash(this.password, 10);
@@ -52,9 +58,9 @@ const markSchema = new Schema({ percentage: Number, cgpa: Number }, { _id: false
 export const Student = User.discriminator(
   'student',
   new Schema({
-    registerNumber: { type: String, required: true, unique: true, uppercase: true, trim: true },
+    registerNumber: { type: String, required: true, uppercase: true, trim: true },
     branch: { type: String, enum: BRANCHES, required: true },
-    batch: { type: Number, required: true, index: true }, // pass-out year
+    batch: { type: Number, required: true }, // pass-out year
     phone: String,
     gender: { type: String, enum: ['Male', 'Female', 'Other'] },
     dateOfBirth: Date,

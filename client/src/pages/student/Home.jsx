@@ -36,10 +36,10 @@ export default function StudentHome() {
           </div>
 
           {completeness < 100 && (
-            <Card className="flex flex-wrap items-center justify-between gap-3 border-amber-200 bg-amber-50 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4">
               <p className="text-sm text-amber-900">Recruiters see your CGPA, marks and resume. Complete your profile so eligibility is checked correctly.</p>
               <Link to="/profile" className="inline-flex items-center gap-1 text-sm font-medium text-amber-900 hover:underline">Complete profile <ArrowRight className="size-4" /></Link>
-            </Card>
+            </div>
           )}
 
           <Card className="p-5">
