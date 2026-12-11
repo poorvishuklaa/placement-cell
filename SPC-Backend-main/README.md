@@ -1,1 +1,0 @@
-#Smart Placement Cell Backend
