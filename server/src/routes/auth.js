@@ -50,8 +50,15 @@ router.post('/logout', (_req, res) => {
   res.json({ message: 'Logged out' });
 });
 
-router.get('/me', authenticate, (req, res) => {
-  res.json({ user: req.user });
+// Session check used by the SPA on load: 200 with user=null when logged out (no noisy 401)
+router.get('/me', async (req, res, next) => {
+  if (!req.cookies?.[COOKIE_NAME]) return res.json({ user: null });
+  try {
+    await authenticate(req, res, () => {});
+    res.json({ user: req.user });
+  } catch {
+    res.json({ user: null });
+  }
 });
 
 router.patch(
