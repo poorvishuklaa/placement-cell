@@ -257,7 +257,7 @@ The app deploys as **one web service** (Express serves the React build) plus a *
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | | Real email delivery (otherwise emails are logged) |
 
 ### CI/CD
-[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every push and pull request. It starts a MongoDB 8 service, runs the API tests, lints and builds the client, and builds the Docker image. Render redeploys automatically when `master` changes.
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every push and pull request. It starts a MongoDB 8 service, runs the API tests, lints and builds the client, and builds the Docker image. Render redeploys automatically when `main` changes.
 
 ---
 
